@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Accessible contact form and public profile links for Ramon James A. Bartilet.">
+  <title>Contact | Ramon James A. Bartilet E-Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,400;0,700;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+  <script src="js/theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <input type="checkbox" class="theme-toggle-input" id="theme-toggle" aria-label="Toggle light mode">
+      <label class="theme-toggle" for="theme-toggle">
+        <span class="theme-toggle-dot" aria-hidden="true"></span>
+        <span class="theme-toggle-text theme-toggle-text-light">Light</span>
+        <span class="theme-toggle-text theme-toggle-text-dark">Dark</span>
+      </label>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html"><span class="nav-glide" aria-hidden="true"></span>Home</a></li>
+          <li><a href="about.html"><span class="nav-glide" aria-hidden="true"></span>About</a></li>
+          <li><a href="projects.html"><span class="nav-glide" aria-hidden="true"></span>Projects</a></li>
+          <li><a href="domains.html"><span class="nav-glide" aria-hidden="true"></span>Domains</a></li>
+          <li><a href="reflections.html"><span class="nav-glide" aria-hidden="true"></span>Reflections</a></li>
+          <li><a href="contact.html" class="active" aria-current="page"><span class="nav-glide" aria-hidden="true"></span>Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="page-intro">
+      <h1 class="page-title">Contact</h1>
+      <p class="page-lead">
+        Reach out for academic collaborations, JPCS-CSPC inquiries, or peer review feedback.
+      </p>
+    </div>
+
+    <div class="content-with-aside">
+      <section aria-labelledby="form-heading">
+        <h2 id="form-heading" class="section-heading">Send a Message</h2>
+        <form class="contact-form" action="mailto:ramon.bartilet@example.edu" method="post" enctype="text/plain">
+          <div class="form-field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </div>
+
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+
+          <div class="form-field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+          </div>
+
+          <button class="btn" type="submit">Send Message</button>
+        </form>
+      </section>
+
+      <aside class="aside-panel" aria-labelledby="links-heading">
+        <h2 id="links-heading">Elsewhere</h2>
+        <p class="contact-social-links">
+          <a href="https://github.com/Kaiser-codes" target="_blank" rel="noopener noreferrer"><img src="assets/images/logo-github.png" alt="" width="600" height="600">GitHub</a>
+          <a href="https://www.instagram.com/ramonjamesksks/" target="_blank" rel="noopener noreferrer"><img src="assets/images/logo-instagram.png" alt="" width="600" height="600">Instagram</a>
+          <a href="https://www.facebook.com/ramonjames.bartilet" target="_blank" rel="noopener noreferrer"><img src="assets/images/logo-facebook.png" alt="" width="600" height="600">Facebook</a>
+        </p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <ul class="footer-socials" aria-label="Social links">
+        <li><a class="social-icon-link" href="https://www.facebook.com/ramonjames.bartilet" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="assets/images/logo-facebook.png" alt="" width="600" height="600"></a></li>
+        <li><a class="social-icon-link" href="https://www.instagram.com/ramonjamesksks/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="assets/images/logo-instagram.png" alt="" width="600" height="600"></a></li>
+        <li><a class="social-icon-link" href="https://github.com/Kaiser-codes" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="assets/images/logo-github.png" alt="" width="600" height="600"></a></li>
+      </ul>
+      <p>Ramon James Bartilet &middot; E-Portfolio &middot; 2026</p>
+      <ul class="footer-links" aria-label="Footer navigation">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="domains.html">Domains</a></li>
+        <li><a href="reflections.html">Reflections</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

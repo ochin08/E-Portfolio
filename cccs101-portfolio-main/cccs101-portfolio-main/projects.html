@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Academic, hackathon, and personal projects by Ramon James A. Bartilet: CCCS 101 Compiled Learning Tasks, Lab Log Booking System, Odysseus-2: Last Signal, and ROTC Finals Reviewer.">
+  <title>Projects | Ramon James A. Bartilet E-Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,400;0,700;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+  <script src="js/theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <input type="checkbox" class="theme-toggle-input" id="theme-toggle" aria-label="Toggle light mode">
+      <label class="theme-toggle" for="theme-toggle">
+        <span class="theme-toggle-dot" aria-hidden="true"></span>
+        <span class="theme-toggle-text theme-toggle-text-light">Light</span>
+        <span class="theme-toggle-text theme-toggle-text-dark">Dark</span>
+      </label>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html"><span class="nav-glide" aria-hidden="true"></span>Home</a></li>
+          <li><a href="about.html"><span class="nav-glide" aria-hidden="true"></span>About</a></li>
+          <li><a href="projects.html" class="active" aria-current="page"><span class="nav-glide" aria-hidden="true"></span>Projects</a></li>
+          <li><a href="domains.html"><span class="nav-glide" aria-hidden="true"></span>Domains</a></li>
+          <li><a href="reflections.html"><span class="nav-glide" aria-hidden="true"></span>Reflections</a></li>
+          <li><a href="contact.html"><span class="nav-glide" aria-hidden="true"></span>Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="page-intro">
+      <h1 class="page-title">Projects</h1>
+      <p class="page-lead">
+        My academic submissions from CCCS 101 alongside my hackathon team build and personal web projects. Use the section links below or scroll to explore each project.
+      </p>
+      <nav class="section-jump-nav" aria-label="Project sections">
+        <a class="jump-link" href="#computational-thinking">Computational Thinking</a>
+        <a class="jump-link" href="#systems-cli">Systems &amp; CLI</a>
+        <a class="jump-link" href="#networking-security">Networking &amp; Security</a>
+        <a class="jump-link" href="#beyond-classwork">Hackathon &amp; Personal Builds</a>
+      </nav>
+    </div>
+
+    <section id="computational-thinking" class="page-section" aria-labelledby="ct-heading">
+      <h2 id="ct-heading" class="section-heading">Computational Thinking</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Bicol River Flood Alert Flowchart</h3>
+          <p class="artifact-meta">CCCS 101 &middot; ACT2W3 Flowchart &middot; Task Decomposition &amp; Control Flow</p>
+          <figure>
+            <img src="assets/images/water-level-monitoring-flowchart.svg" alt="Flowchart for the Bicol River Telemetered Flood Alert Monitor looping 12 hours, updating peak water level, and branching across Normal, Alert, Pre-Evacuation, and Critical Evacuation thresholds." width="845" height="2576">
+            <figcaption>Control-flow diagram for my 12-hour flood-level monitoring algorithm in ACT2W3, mapping loop iteration and nested threshold branches.</figcaption>
+          </figure>
+          <p><strong>What I did:</strong> I decomposed a 12-hour river-level monitoring problem into initialization, loop control, peak tracking, and four alert thresholds, then drew the end-to-end flowchart and verified it with a step-by-step trace table.</p>
+          <p><strong>What I learned:</strong> Checking thresholds in ascending order (`&lt; 3.0`, `&lt; 5.0`, `&lt; 7.0`, else critical) keeps nested decision branches mutually exclusive and prevents conflicting alerts.</p>
+        </article>
+
+        <article class="card">
+          <h3>Lab Logbook Input Validator Pseudocode</h3>
+          <p class="artifact-meta">fp_bartilet_lab_logbook &middot; Pseudocode (validators.py) &middot; Loops, Regex &amp; Bounds Checking</p>
+          <figure>
+            <pre><code>DEFINE CONSTANTS
+  STUDENT_NO_PATTERN = exactly 7 digits
+  PROGRAM_YEAR_PATTERN = program letters, dash, year 1-4, section letter
+  PC_NO_PATTERN = "PC-" followed by 1 or 2 digits
+  MAX_PC = 40
+
+FUNCTION ask_matching(prompt, pattern, error_message, cancellable = False) RETURNS text
+  REPEAT forever:
+    ASK user prompt and store cleaned uppercase answer in text
+    IF cancellable is True AND text is "0":
+      RAISE CancelInput
+    IF whole text matches pattern:
+      RETURN text
+    ELSE:
+      SHOW error_message
+
+FUNCTION ask_pc(cancellable = False) RETURNS pc_no
+  REPEAT forever:
+    SET pc_no = CALL ask_matching("PC number: ", PC_NO_PATTERN, "Example (PC-7 or PC-07)", cancellable)
+    SET number = digits captured in pc_no as integer
+    IF number &gt;= 1 AND number &lt;= MAX_PC:
+      RETURN "PC-" + number padded with zeros to 2 digits
+    ELSE:
+      SHOW "This lab has only PC-01 to PC-" + MAX_PC</code></pre>
+            <figcaption>Excerpt of the pseudocode for <code>validators.py</code> showing pattern matching, cancel handling, and zero-padded PC number normalization.</figcaption>
+          </figure>
+          <p><strong>What I did:</strong> I wrote structured pseudocode for the input-validation module of my Lab Log Booking System before coding it in Python, specifying regex patterns, retry loops, and cancel exceptions.</p>
+          <p><strong>What I learned:</strong> Separating input cleaning and pattern validation into reusable helper functions eliminates duplicate retry loops across every menu prompt.</p>
+        </article>
+
+        <article class="card">
+          <h3>CCCS 101 Compiled Learning Tasks</h3>
+          <p class="artifact-meta">CCCS 101 &middot; Compiled PDF Portfolio &middot; Computing Foundations &amp; Algorithms</p>
+          <figure>
+            <img src="assets/images/compiled-learning-tasks-cover.webp" alt="Cover page of CCCS 101 Introduction to Computing Compiled Learning Activities by Ramon James A. Bartilet, BSCS-1B, dated November 4, 2026." width="850" height="1100">
+            <figcaption>Cover page of my compiled CCCS 101 learning tasks covering Learning Task 1 and ACT2W3 algorithms, flowcharts, and trace tables.</figcaption>
+          </figure>
+          <p><strong>What I did:</strong> I compiled my CCCS 101 learning tasks covering computing history, discipline mapping, problem decomposition, flowcharts, pseudocode, and trace tables into one structured PDF submission.</p>
+          <p><strong>What I learned:</strong> Documenting variable dictionaries and trace tables alongside flowcharts makes algorithmic logic easier to verify and explain step by step.</p>
+          <div class="card-actions">
+            <a class="btn" href="assets/docs/compiled-learning-tasks.pdf" target="_blank" rel="noopener noreferrer">Open Full PDF</a>
+            <a class="jump-link" href="assets/docs/compiled-learning-tasks.pdf" download>Download PDF</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="systems-cli" class="page-section" aria-labelledby="systems-heading">
+      <h2 id="systems-heading" class="section-heading">Systems &amp; CLI</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Lab Log Booking System (Python CLI)</h3>
+          <p class="artifact-meta">fp_bartilet_lab_logbook &middot; Python CLI Application &middot; Virtual Environments &amp; Terminal I/O</p>
+          <figure>
+            <img src="assets/images/lab-log-book.webp" alt="VS Code terminal running main.py inside a Python virtual environment, displaying the Lab Log Booking System menu with options: 1. Check in, 2. View today's log, 3. Search, 0. Save and Exit, and 9 Staff Login." width="1000" height="666">
+            <figcaption>Live terminal execution of my Python Lab Log Booking System inside an isolated <code>.venv</code> virtual environment.</figcaption>
+          </figure>
+          <p><strong>What I did:</strong> I built a command-line laboratory logbook in Python (<code>main.py</code>) that records student check-ins, displays daily logs, searches entries, separates staff login access, and saves data on exit.</p>
+          <p><strong>What I learned:</strong> Running the application inside a dedicated <code>.venv</code> keeps dependencies isolated while clean menu separation protects staff controls from regular check-ins.</p>
+        </article>
+
+        <article class="card">
+          <h3>Lab Logbook Formatted CSV Dataset</h3>
+          <p class="artifact-meta">fp_bartilet_lab_logbook &middot; CSV Data Representation &middot; Structured Log Storage</p>
+          <figure>
+            <pre><code>log_id,date,time,student_no,name,program_year,year_level,pc_no
+LOG-0001,2026-12-04,12:19,261XXXX,Ramon James Bartilet,BSCS-1B,1,PC-02
+LOG-0002,2026-12-04,12:20,261XXXX,Student B (Masked),BSIT-2B,2,PC-01
+LOG-0003,2026-12-04,12:21,123XXXX,Student C (Masked),BSCS-3C,3,PC-03</code></pre>
+            <figcaption>Sample CSV output generated by the Lab Log Booking System (student IDs and peer names masked for privacy).</figcaption>
+          </figure>
+          <p><strong>What I did:</strong> I designed a consistent 8-column CSV schema (<code>log_id</code>, <code>date</code>, <code>time</code>, <code>student_no</code>, <code>name</code>, <code>program_year</code>, <code>year_level</code>, <code>pc_no</code>) so daily terminal check-ins persist cleanly to disk.</p>
+          <p><strong>What I learned:</strong> Normalizing fields like zero-padded <code>PC-01</code> stations and ISO dates (<code>YYYY-MM-DD</code>) makes plain-text CSV logs easy to search, sort, and audit without a database server.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="networking-security" class="page-section" aria-labelledby="netsec-heading">
+      <h2 id="netsec-heading" class="section-heading">Networking &amp; Security</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Role Separation &amp; Input Sanitization</h3>
+          <p class="artifact-meta">fp_bartilet_lab_logbook &middot; Defensive Coding &middot; Access Control &amp; Input Validation</p>
+          <figure>
+            <ul>
+              <li><strong>Menu Isolation:</strong> Regular student check-ins (options <code>1&ndash;3</code>) are separated from privileged administrative actions behind <code>9 Staff Login</code>.</li>
+              <li><strong>Allowlist Regex:</strong> <code>STUDENT_NO_PATTERN</code> enforces exact 7-digit IDs and <code>PROGRAM_YEAR_PATTERN</code> restricts year digits to <code>1&ndash;4</code>.</li>
+              <li><strong>Bounds &amp; Whitespace Cleaning:</strong> <code>clean_text()</code> normalizes spacing and <code>ask_pc()</code> rejects stations outside <code>PC-01</code>&ndash;<code>PC-40</code>.</li>
+            </ul>
+            <figcaption>Security and data-integrity controls implemented across <code>main.py</code> and <code>validators.py</code> in the Lab Log Booking System.</figcaption>
+          </figure>
+          <p><strong>What I did:</strong> I enforced strict allowlist regex validation and bounds checking on every user prompt and separated administrative staff controls from the public check-in menu.</p>
+          <p><strong>What I learned:</strong> Validating and normalizing untrusted input at the entry point prevents malformed records from corrupting stored CSV logs.</p>
+        </article>
+
+        <article class="card">
+          <h3>Network &amp; Security Discipline Scenarios</h3>
+          <p class="artifact-meta">CCCS 101 &middot; Learning Task 1 Part 2 &middot; Cryptography &amp; Campus Infrastructure</p>
+          <figure>
+            <ul>
+              <li><strong>Post-Quantum Cryptographic Hashing (CS):</strong> Requires mathematical proofs and algorithmic analysis to design collision-resistant hash functions.</li>
+              <li><strong>Secure Campus VLANs &amp; Directory Services (IT):</strong> Requires configuring segmented virtual networks, access directories, and automated server backups.</li>
+            </ul>
+            <figcaption>Applied networking and cybersecurity scenarios analyzed in my Learning Task 1 ACM/IEEE computing discipline matrix.</figcaption>
+          </figure>
+          <p><strong>What I did:</strong> I evaluated workplace scenarios in Learning Task 1 to distinguish theoretical security research (Computer Science) from operational network segmentation and backup administration (Information Technology).</p>
+          <p><strong>What I learned:</strong> Strong cybersecurity relies on both sound cryptographic algorithms at the software layer and properly segmented VLANs and backups at the infrastructure layer.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="beyond-classwork" class="page-section" aria-labelledby="beyond-heading">
+      <h2 id="beyond-heading" class="section-heading">Hackathon &amp; Personal Builds</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Odysseus-2: Last Signal</h3>
+          <p class="artifact-meta">Hackathon Team Project &middot; Game Designer &amp; Mission Designer &middot; 30-Sol Mars Expedition</p>
+          <figure>
+            <img src="assets/images/odysseus-2-combined.webp" alt="Combined screenshot of Odysseus-2: Last Signal showing the pixel-art Mars title menu on top and the Expedition Roster credits below listing Ramon James Bartilet as Game Designer and Mission Designer." width="1000" height="948">
+            <figcaption>Title screen and Expedition Roster credits from our hackathon game build, where I served as Game Designer and Mission Designer.</figcaption>
+          </figure>
+          <input type="checkbox" class="game-max-input" id="game-max-toggle" aria-label="Toggle expanded game view">
+          <div class="game-embed-wrap">
+            <label class="game-close-btn" for="game-max-toggle"><span class="game-close-icon" aria-hidden="true">&times;</span><span class="visually-hidden">Close expanded game view</span></label>
+            <figure>
+              <iframe class="embed-frame" src="https://odysseus2lastsignal.vercel.app/" title="Odysseus-2: Last Signal live web build" loading="lazy" allowfullscreen></iframe>
+              <figcaption>Live embedded build of Odysseus-2: Last Signal hosted on Vercel.</figcaption>
+            </figure>
+          </div>
+          <p><strong>What I did:</strong> Collaborating with a six-member hackathon team, I designed mission progression, challenge scenarios, and gameplay pacing for a 30-sol Mars survival expedition.</p>
+          <p><strong>What I learned:</strong> Working across programming, narrative, UI/UX, and QA roles taught me how clear design specs keep a multi-person team aligned under hackathon deadlines.</p>
+          <div class="card-actions">
+            <label class="btn game-max-btn" for="game-max-toggle"><span class="game-max-text-open">Maximize Game</span><span class="game-max-text-close">Minimize Game</span></label>
+            <a class="btn" href="https://odysseus2lastsignal.vercel.app/" target="_blank" rel="noopener noreferrer">Open Live Game</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>ROTC Finals Reviewer (Flashcards &amp; 3D M16)</h3>
+          <p class="artifact-meta">Personal Web Project &middot; HTML/CSS/JS &amp; Three.js &middot; Interactive Study Tool</p>
+          <figure>
+            <img src="assets/images/rotc-reviewer.webp" alt="Screenshot of the ROTC Finals Reviewer web application showing Review, Identify, Enumerate, and 3D M16 tabs, topic filters, search bar, and map reading study cards." width="1000" height="625">
+            <figcaption>Interactive ROTC reviewer featuring topic-filtered flashcards, answer-hiding self-test modes, and an integrated Three.js 3D M16 model viewer.</figcaption>
+          </figure>
+          <p><strong>What I did:</strong> For fun and exam prep, I developed an interactive single-page web reviewer with searchable flashcards, Identify/Enumerate quiz modes, and an integrated Three.js 3D M16 model viewer.</p>
+          <p><strong>What I learned:</strong> Combining interactive flashcards with a rotatable 3D model makes spatial memorization much faster than reading static handouts.</p>
+          <div class="card-actions">
+            <a class="btn" href="assets/projects/rotc-finals-reviewer.html" target="_blank" rel="noopener noreferrer">Open ROTC Finals Reviewer</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <ul class="footer-socials" aria-label="Social links">
+        <li><a class="social-icon-link" href="https://www.facebook.com/ramonjames.bartilet" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="assets/images/logo-facebook.png" alt="" width="600" height="600"></a></li>
+        <li><a class="social-icon-link" href="https://www.instagram.com/ramonjamesksks/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="assets/images/logo-instagram.png" alt="" width="600" height="600"></a></li>
+        <li><a class="social-icon-link" href="https://github.com/Kaiser-codes" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="assets/images/logo-github.png" alt="" width="600" height="600"></a></li>
+      </ul>
+      <p>Ramon James Bartilet &middot; E-Portfolio &middot; 2026</p>
+      <ul class="footer-links" aria-label="Footer navigation">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="domains.html">Domains</a></li>
+        <li><a href="reflections.html">Reflections</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

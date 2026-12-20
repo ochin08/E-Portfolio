@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Computing in healthcare and disaster response, analysis of large language models, and a local technology need in Camarines Sur.">
+  <title>Domains | Ramon James A. Bartilet E-Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,400;0,700;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+  <script src="js/theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <input type="checkbox" class="theme-toggle-input" id="theme-toggle" aria-label="Toggle light mode">
+      <label class="theme-toggle" for="theme-toggle">
+        <span class="theme-toggle-dot" aria-hidden="true"></span>
+        <span class="theme-toggle-text theme-toggle-text-light">Light</span>
+        <span class="theme-toggle-text theme-toggle-text-dark">Dark</span>
+      </label>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html"><span class="nav-glide" aria-hidden="true"></span>Home</a></li>
+          <li><a href="about.html"><span class="nav-glide" aria-hidden="true"></span>About</a></li>
+          <li><a href="projects.html"><span class="nav-glide" aria-hidden="true"></span>Projects</a></li>
+          <li><a href="domains.html" class="active" aria-current="page"><span class="nav-glide" aria-hidden="true"></span>Domains</a></li>
+          <li><a href="reflections.html"><span class="nav-glide" aria-hidden="true"></span>Reflections</a></li>
+          <li><a href="contact.html"><span class="nav-glide" aria-hidden="true"></span>Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="page-intro">
+      <h1 class="page-title">Computing Across Domains</h1>
+      <p class="page-lead">
+        Two fields where computing quietly does a lot of work, one new technology worth understanding properly, and one problem from my own province that I think a small website could actually help with.
+      </p>
+      <nav class="section-jump-nav" aria-label="Domain sections">
+        <a class="jump-link" href="#applied-fields">Applied Fields</a>
+        <a class="jump-link" href="#emerging-tech">Emerging Tech</a>
+        <a class="jump-link" href="#local-needs">Local Needs</a>
+        <a class="jump-link" href="#sources-heading">Sources</a>
+      </nav>
+    </div>
+
+    <section id="applied-fields" class="page-section" aria-labelledby="applied-heading">
+          <h2 id="applied-heading" class="section-heading">Computing in Other Fields</h2>
+          <div class="card-grid">
+            <article class="card">
+              <h3>Healthcare</h3>
+              <p class="artifact-meta">Electronic Health Records &middot; Clinical Decision Support</p>
+              <p>
+                <strong>What computing does:</strong> Most hospitals — even small rural health units — now keep patient records in electronic health record (EHR) systems instead of paper charts. Scanning a barcode on a medicine before handing it out catches wrong-drug mistakes, allergies show up as flags on the patient's record, and lab results go straight to the department that needs them instead of traveling on paper.
+              </p>
+              <p>
+                <strong>Why it matters here:</strong> Here in Camarines Sur, a lot of patients travel in from nearby towns to reach a regional clinic. When their records are digital, the clinic isn't wasting time hunting for a lost chart — and patients don't end up repeating tests they already took somewhere else.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Disaster Risk Reduction &amp; Response</h3>
+              <p class="artifact-meta">Telemetry Sensors &middot; GIS Hazard Mapping</p>
+              <p>
+                <strong>What computing does:</strong> Automated rain gauges and river-level sensors feed weather data into models that estimate flood risk. GIS tools map which areas are in danger, and those estimates are what guide evacuation routes.
+              </p>
+              <p>
+                <strong>Why it matters here:</strong> Bicol gets hit by typhoons and river flooding a lot. When alerts come from actual sensor readings instead of guesses, barangay responders get hours of extra time to prepare — and that head start matters.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="emerging-tech" aria-labelledby="emerging-heading">
+          <h2 id="emerging-heading" class="section-heading">Emerging Technology: Large Language Models</h2>
+          <p>
+            Large language models (LLMs) are AI programs trained on huge amounts of text. Give one a prompt and it predicts a likely answer — summarizing a long document, translating a passage, drafting code. It doesn't actually check whether what it says is true, though. The answer usually sounds confident even when it's wrong, so anything important still needs checking against a real source. Used carefully, they're genuinely useful: a fast first draft, a tutor that explains things at 2 a.m., a shortcut for boring paperwork — as long as a person stays in charge of the final call.
+          </p>
+
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="llm-table-caption">
+            <table>
+              <caption id="llm-table-caption">Benefits and risks of Large Language Models in education and public work</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Dimension</th>
+                  <th scope="col">Benefit</th>
+                  <th scope="col">Risk</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Learning &amp; Tutoring</th>
+                  <td>Explains a programming error or a hard concept in plain words, whenever you ask.</td>
+                  <td>It's tempting to copy the answer and move on without actually understanding it.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Information Accuracy</th>
+                  <td>Can boil a long manual or policy down to the parts you need, in seconds.</td>
+                  <td>It also invents citations and facts that sound real but aren't (hallucinations).</td>
+                </tr>
+                <tr>
+                  <th scope="row">Privacy &amp; Data</th>
+                  <td>Helps draft routine letters, templates, and public advisories much faster.</td>
+                  <td>Pasting private or work-related data into a cloud prompt can expose it.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="local-needs" aria-labelledby="local-heading">
+          <h2 id="local-heading" class="section-heading">A Local Technology Need</h2>
+          <div class="needs-grid">
+            <article class="needs-item">
+              <h3>The Need</h3>
+              <p>When monsoon rains or a typhoon hit, people in flood-prone barangays in Bato mostly find out which roads are passable and which evacuation centers still have space from scattered social media posts. Some of those posts are already outdated by the time you read them.</p>
+            </article>
+            <article class="needs-item">
+              <h3>Who Is Affected</h3>
+              <p>Commuters, students, senior citizens, and barangay volunteers. The people who most need reliable updates are often the ones whose mobile data is weakest during a storm.</p>
+            </article>
+            <article class="needs-item">
+              <h3>A Computing Solution</h3>
+              <p>A simple website that works well on phones: barangay coordinators update one status table — which roads are passable, which centers are open and how full — and the same alerts also go out by SMS for phones that can't load the page.</p>
+            </article>
+            <article class="needs-item">
+              <h3>A Risk to Manage</h3>
+              <p>A wrong or outdated post could send people the wrong way. That's why only designated coordinators should be able to post (role-based logins), and every advisory should show a timestamp so people can tell how fresh it is.</p>
+            </article>
+          </div>
+        </section>
+      <aside class="aside-panel aside-full" aria-labelledby="sources-heading">
+        <h2 id="sources-heading">Sources</h2>
+        <ul>
+          <li>
+            <cite>Project NOAH &amp; DOST-PAGASA Flood Monitoring</cite> &mdash;
+            <a href="https://noah.up.edu.ph/" target="_blank" rel="noopener noreferrer">noah.up.edu.ph</a>
+          </li>
+          <li>
+            <cite>World Health Organization: Digital Health &amp; EHRs</cite> &mdash;
+            <a href="https://www.who.int/health-topics/digital-health" target="_blank" rel="noopener noreferrer">who.int</a>
+          </li>
+          <li>
+            <cite>NIST AI Risk Management Framework</cite> &mdash;
+            <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">nist.gov</a>
+          </li>
+        </ul>
+      </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <ul class="footer-socials" aria-label="Social links">
+        <li><a class="social-icon-link" href="https://www.facebook.com/ramonjames.bartilet" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="assets/images/logo-facebook.png" alt="" width="600" height="600"></a></li>
+        <li><a class="social-icon-link" href="https://www.instagram.com/ramonjamesksks/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="assets/images/logo-instagram.png" alt="" width="600" height="600"></a></li>
+        <li><a class="social-icon-link" href="https://github.com/Kaiser-codes" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="assets/images/logo-github.png" alt="" width="600" height="600"></a></li>
+      </ul>
+      <p>Ramon James Bartilet &middot; E-Portfolio &middot; 2026</p>
+      <ul class="footer-links" aria-label="Footer navigation">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="domains.html">Domains</a></li>
+        <li><a href="reflections.html">Reflections</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

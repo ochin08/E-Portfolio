@@ -1,0 +1,1938 @@
+/* ==========================================================================
+   CCCS 101 E-Portfolio - Single External Stylesheet
+   Matches the Figma design system 1:1: pure black canvas, classical serif
+   display headings, clean sans-serif body, grey active nav pill, and crimson accent.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design Tokens (Part E1 & E2)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Colors */
+  --color-primary: #ca0000;
+  --color-primary-contrast: #ffffff;
+  --color-background: #000000;
+  --color-surface: #0f0f0f;
+  --color-surface-elevated: #171717;
+  --color-text: #ffffff;
+  --color-text-soft: #e6e6e6;
+  --color-muted: #c2c2c2;
+  --color-pill-bg: #b8b8b8;
+  --color-border: #333333;
+  --color-rule: #d9d9d9;
+
+  /* Radii & Spacing */
+  --radius: 1rem;
+  --radius-pill: 999px;
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3.5rem;
+  --max-width: 82rem;
+
+  /* Typography */
+  --font-serif: "Inria Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-code: "Cascadia Code", Consolas, "Courier New", monospace;
+
+  /* Motion (transitions & animations are pure CSS - no JavaScript) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 0.2s;
+  --duration: 0.35s;
+  --duration-slow: 0.6s;
+}
+
+/* Light mode token overrides (data-theme attribute, or the pure-CSS
+   checkbox toggle in section 19 - no JavaScript involved) */
+html[data-theme="light"],
+html:has(.theme-toggle-input:checked) {
+  --color-background: #ffffff;
+  --color-surface: #f4f4f5;
+  --color-surface-elevated: #e4e4e7;
+  --color-text: #111111;
+  --color-text-soft: #1f1f23;
+  --color-muted: #52525b;
+  --color-pill-bg: #111111;
+  /* Darker than #d4d4d8 so hairlines (borders/rules) stay visible on white */
+  --color-border: #a1a1aa;
+  --color-rule: #27272a;
+}
+
+/* --------------------------------------------------------------------------
+   2. Base & Reset
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--color-text-soft);
+  background-color: var(--color-background);
+  overflow-x: hidden;
+  transition: background-color var(--duration) ease, color var(--duration) ease;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 var(--space-sm);
+  color: var(--color-text);
+  line-height: 1.1;
+}
+
+p {
+  margin: 0 0 var(--space-sm);
+}
+
+a {
+  color: var(--color-text);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: color var(--duration-fast) ease;
+}
+
+a:hover {
+  color: var(--color-muted);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   3. Skip Link (Part E4)
+   -------------------------------------------------------------------------- */
+.skip-link {
+  position: absolute;
+  top: -9999px;
+  left: -9999px;
+  z-index: 100;
+  padding: 0.6rem 1.1rem;
+  font-weight: 600;
+  color: var(--color-background);
+  background-color: var(--color-text);
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: var(--space-sm);
+  left: var(--space-sm);
+}
+
+/* --------------------------------------------------------------------------
+   4. Header & Six-Link Navigation (Figma 1:1)
+   -------------------------------------------------------------------------- */
+/* No backdrop-filter: at 92% opacity the blur was invisible, and
+   repainting a blurred backdrop over scrolling animated layers / the
+   game iframe caused header flicker. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgb(0 0 0 / 0.92);
+  transition: background-color var(--duration) ease;
+}
+
+html[data-theme="light"] .site-header,
+html:has(.theme-toggle-input:checked) .site-header {
+  background-color: rgb(255 255 255 / 0.92);
+}
+
+html[data-theme="light"] .social-icon-link img,
+html:has(.theme-toggle-input:checked) .social-icon-link img {
+  filter: invert(1);
+}
+
+html[data-theme="light"] nav a.active,
+html:has(.theme-toggle-input:checked) nav a.active {
+  color: #ffffff;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding: 1.35rem clamp(1.5rem, 6vw, 5rem);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  background-color: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--duration) ease, color var(--duration) ease, border-color var(--duration) ease, transform var(--duration-fast) ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-1px);
+}
+
+.theme-toggle-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  transition: transform var(--duration) var(--ease-out), background-color var(--duration) ease;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem clamp(1rem, 2.6vw, 2.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  display: inline-block;
+  position: relative;
+  isolation: isolate;
+  padding: 0.3rem 1.05rem;
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-text);
+  border-radius: var(--radius-pill);
+  transition: background-color var(--duration) var(--ease-out), color var(--duration) ease, transform var(--duration-fast) var(--ease-out);
+}
+
+nav a:hover {
+  color: var(--color-muted);
+  transform: translateY(-1px);
+}
+
+nav a.active {
+  /* Pill background is painted by .nav-glide (section 20) so it can
+     glide between links during the cross-page transition. */
+  color: var(--color-background);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   5. Layout & Shared Page Headings
+   -------------------------------------------------------------------------- */
+main {
+  width: 100%;
+  margin-inline: auto;
+  padding-bottom: var(--space-xl);
+}
+
+.container {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 4rem);
+}
+
+.page-intro {
+  padding-block: 1.5rem 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-md);
+}
+
+.page-title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(2.5rem, 5.2vw, 4.4rem);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.page-lead {
+  max-width: 62ch;
+  color: var(--color-muted);
+  font-size: 1rem;
+}
+
+.section-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  margin-bottom: var(--space-md);
+}
+
+/* Figma Centered Rule Heading ("KAISER" / "AFFILIATIONS") */
+.rule-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.25rem, 3.5vw, 3rem);
+  width: 100%;
+  text-align: center;
+}
+
+.rule-heading::before,
+.rule-heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-rule);
+}
+
+.rule-heading-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(3.4rem, 8.5vw, 6.4rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.rule-heading-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(2.2rem, 5.2vw, 4.2rem);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-md);
+}
+
+.section-jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: var(--space-sm) 0 var(--space-md);
+}
+
+.jump-link {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: var(--color-text);
+  background-color: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  transition: border-color var(--duration) ease, background-color var(--duration) ease, color var(--duration) ease, transform var(--duration-fast) var(--ease-out);
+}
+
+.jump-link:hover {
+  color: var(--color-text);
+  border-color: var(--color-primary);
+  background-color: var(--color-surface);
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   6. Landing Page Hero (LANDING PAGE.png 1:1)
+   -------------------------------------------------------------------------- */
+.hero-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 4.75rem);
+  padding: var(--space-md) clamp(1.25rem, 6vw, 5rem);
+  text-align: center;
+}
+
+.hero-quote {
+  margin-top: 0.75rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.8vw, 1.35rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+/* Role tagline under the quote (feedback #7) */
+.hero-subtitle {
+  margin-top: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.72rem, 1.4vw, 0.9rem);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.hero-social-vertical {
+  position: absolute;
+  left: clamp(1.5rem, 6vw, 5rem);
+  bottom: clamp(2rem, 6vh, 4rem);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-social-vertical .social-icon-link {
+  width: 32px;
+  height: 32px;
+}
+
+.hero-credit {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+
+/* Horizontal Social Row (206w x 66h, 14px spacing) */
+.social-row {
+  display: flex;
+  align-items: center;
+  width: 206px;
+  height: 66px;
+  gap: 14px;
+  margin: var(--space-md) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social-row li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 0;
+  height: 100%;
+}
+
+.social-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  transition: transform var(--duration) var(--ease-out), opacity var(--duration) ease;
+}
+
+.social-icon-link:hover {
+  transform: translateY(-2px) scale(1.08);
+  opacity: 0.82;
+}
+
+.social-icon-link img {
+  width: 100%;
+  height: 100%;
+  max-height: 44px;
+  object-fit: contain;
+}
+
+/* --------------------------------------------------------------------------
+   7. About Me Section (about me page.png & reference screenshot 1:1)
+   -------------------------------------------------------------------------- */
+.about-section {
+  position: relative;
+  overflow: hidden;
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  padding-bottom: 0;
+}
+
+.about-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  max-width: 74rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.5rem, 5vw, 3.5rem);
+}
+
+.about-copy {
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  max-width: 36rem;
+}
+
+.about-copy .page-title {
+  margin-bottom: 1.1rem;
+}
+
+.about-copy p {
+  font-size: clamp(0.92rem, 1.05vw, 1rem);
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--color-text-soft);
+  margin-bottom: 1rem;
+}
+
+.portrait-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.portrait-stage img {
+  width: clamp(360px, 44vw, 600px);
+  max-width: 100%;
+  height: auto;
+  margin-right: 0;
+}
+
+/* --------------------------------------------------------------------------
+   8. Affiliations Section (about me 2.png & about me 3.png 1:1)
+   -------------------------------------------------------------------------- */
+.affiliations-section {
+  padding-block: clamp(1rem, 2.5vw, 2rem);
+}
+
+.affiliation-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr) minmax(0, 0.8fr);
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding: clamp(1.25rem, 2.5vw, 2rem) clamp(1.5rem, 5vw, 4rem);
+}
+
+.affiliation-block + .affiliation-block {
+  margin-top: 0.75rem;
+}
+
+.affiliation-desc p {
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 1.48;
+  color: var(--color-text-soft);
+  margin-bottom: 0.85rem;
+}
+
+.affiliation-emblem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-sm);
+}
+
+.affiliation-emblem img {
+  width: clamp(240px, 28vw, 390px);
+  height: auto;
+}
+
+.affiliation-org-name {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(1.1rem, 1.75vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.affiliation-positions {
+  text-align: right;
+}
+
+.positions-label {
+  display: inline-block;
+  margin-bottom: var(--space-sm);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  color: var(--color-text);
+}
+
+.positions-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.position-role {
+  display: block;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.position-years {
+  display: block;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 0.95rem;
+  color: var(--color-muted);
+}
+
+/* --------------------------------------------------------------------------
+   9. Cards, Artifacts, Figures, and Code (Part B & Part E3)
+   -------------------------------------------------------------------------- */
+.page-section {
+  padding-block: clamp(1.75rem, 4vw, 3rem);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  align-items: start;
+  gap: var(--space-md);
+}
+
+.card {
+  min-width: 0;
+  padding: 1.75rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  transition: border-color var(--duration) ease, transform var(--duration) var(--ease-out), background-color var(--duration) ease, box-shadow var(--duration) ease;
+}
+
+/* No translateY lift on hover: while scrolling with the pointer at
+   rest, cards passing under the cursor kept lifting/settling and
+   flickered. Border + shadow feedback remains. */
+.card:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.35);
+}
+
+.card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  margin-bottom: 0.4rem;
+}
+
+.artifact-meta {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+  margin-bottom: var(--space-sm);
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+figure {
+  margin: var(--space-sm) 0;
+  padding: 0.75rem;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.4rem;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+pre {
+  margin: var(--space-sm) 0;
+  padding: var(--space-sm);
+  overflow-x: auto;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-primary);
+  border-radius: 0.5rem;
+  font-family: var(--font-code);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+code {
+  font-family: var(--font-code);
+  font-size: 0.9em;
+}
+
+.embed-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background-color: var(--color-background);
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: var(--space-sm);
+}
+
+.card-actions .jump-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.25rem;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   10. Tables & Scrollable Region (Part C3 & Part E3)
+   -------------------------------------------------------------------------- */
+.table-scroll {
+  overflow-x: auto;
+  margin-block: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+}
+
+table {
+  width: 100%;
+  min-width: 32rem;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+caption {
+  padding: var(--space-sm);
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: left;
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+}
+
+th,
+td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: top;
+}
+
+thead th {
+  background-color: var(--color-surface-elevated);
+  color: var(--color-text);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+}
+
+tbody tr {
+  transition: background-color var(--duration) ease;
+}
+
+tbody tr:hover {
+  background-color: var(--color-surface-elevated);
+}
+
+tbody th[scope="row"] {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   11. Domains, Reflections, Sidebar & Forms (Part C, D, E3)
+   -------------------------------------------------------------------------- */
+.content-with-aside {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.aside-panel {
+  padding: var(--space-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-primary);
+  border-radius: var(--radius);
+  transition: border-color var(--duration) ease, transform var(--duration) var(--ease-out), background-color var(--duration) ease;
+}
+
+.aside-panel:hover {
+  border-color: var(--color-primary);
+}
+
+.aside-panel h2 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  margin-bottom: var(--space-sm);
+}
+
+.aside-panel ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.aside-panel li + li {
+  margin-top: 0.65rem;
+}
+
+.reflection {
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius);
+  transition: background-color var(--duration) ease, transform var(--duration) var(--ease-out);
+}
+
+.reflection:hover {
+  background-color: var(--color-surface-elevated);
+}
+
+.reflection h3 {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+}
+
+.needs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.needs-item {
+  padding: var(--space-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  transition: border-color var(--duration) ease, transform var(--duration) var(--ease-out), background-color var(--duration) ease;
+}
+
+.needs-item:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-surface-elevated);
+}
+
+.aside-full {
+  margin-top: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.needs-item h3 {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text);
+}
+
+/* Forms & Buttons */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  max-width: 38rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-field label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  transition: border-color var(--duration) ease, background-color var(--duration) ease, box-shadow var(--duration) ease;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 25%, transparent);
+}
+
+.btn {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.7rem 1.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-primary-contrast);
+  background-color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: opacity var(--duration) ease, transform var(--duration) var(--ease-out), background-color var(--duration) ease;
+}
+
+.btn:hover {
+  color: var(--color-primary-contrast);
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* --------------------------------------------------------------------------
+   12. Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  padding: var(--space-md);
+}
+
+/* Rule spans the content container (not full bleed), then social
+   icons, credit line, and dotted nav links stacked centered. */
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1rem;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+  font-size: 0.88rem;
+  color: var(--color-muted);
+}
+
+.footer-inner p {
+  margin: 0;
+}
+
+.footer-socials {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: 0.5rem;
+  row-gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links li + li::before {
+  content: "·";
+  margin-right: 0.5rem;
+  color: var(--color-muted);
+}
+
+.footer-links a {
+  color: var(--color-text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* Light mode: footer rule thicker so the break stays clearly visible */
+html[data-theme="light"] .footer-inner,
+html:has(.theme-toggle-input:checked) .footer-inner {
+  border-top-width: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   13. Responsive Breakpoints (1280, 768, 375, 320 px - Part E6)
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .header-inner {
+    justify-content: center;
+  }
+
+  .about-split {
+    grid-template-columns: 1fr;
+    padding-inline: var(--space-md);
+  }
+
+  .about-copy {
+    padding-bottom: 0;
+  }
+
+  .portrait-stage {
+    justify-content: center;
+    overflow: visible;
+  }
+
+  .portrait-stage img {
+    margin-right: 0;
+    width: min(100%, 320px);
+    max-width: 100%;
+    height: auto;
+    transform: none;
+  }
+
+  .affiliation-block,
+  .content-with-aside {
+    grid-template-columns: 1fr;
+  }
+
+  .needs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .affiliation-positions {
+    text-align: left;
+  }
+
+  .hero-social-vertical {
+    position: static;
+    flex-direction: row;
+    justify-content: center;
+    margin-top: var(--space-lg);
+  }
+
+  .hero-credit {
+    position: static;
+    transform: none;
+    margin-top: var(--space-md);
+  }
+}
+
+@media (max-width: 600px) {
+  .header-inner {
+    padding: 0.85rem var(--space-sm);
+  }
+
+  nav ul {
+    gap: 0.35rem 0.65rem;
+  }
+
+  nav a {
+    padding: 0.28rem 0.65rem;
+    font-size: 0.78rem;
+  }
+
+  .container {
+    padding-inline: var(--space-sm);
+  }
+
+  .about-split,
+  .affiliation-block {
+    padding-inline: var(--space-sm);
+  }
+
+  .needs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   14. Reduced Motion (Part E5)
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    transform: none !important;
+    translate: none !important;
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   15. ABOUT PAGE ONLY (about.html)
+   Every rule starts with .about-page, so other pages are not affected.
+   Desktop values come from the 1440px Figma frame: 1cqw = 14.4px.
+   ========================================================================== */
+.about-page {
+  background-color: var(--color-background);
+}
+
+/* Profile section */
+.about-page .about-section {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 0;
+}
+
+.about-page .about-split {
+  position: relative;
+  display: block;
+  max-width: none;
+  min-height: min(64.44vw, 927.94px);
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Red circle */
+.about-page .about-split::before {
+  content: "";
+  position: absolute;
+  top: min(2.5vw, 36px);
+  left: min(53.19vw, 765.94px);
+  width: min(60.83vw, 875.95px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.about-page .about-copy {
+  position: relative;
+  z-index: 1;
+  width: min(52.1vw, 750.24px);
+  max-width: none;
+  padding: min(2.95vw, 42.48px) 0 0 min(4.93vw, 70.99px);
+}
+
+.about-page .about-copy .page-title {
+  margin: 0 0 min(1.55vw, 22.32px);
+  font-size: min(6.67vw, 96.05px);
+  line-height: 1.1;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.about-page .about-copy p {
+  margin: 0 0 min(1.944vw, 27.99px);
+  font-family: "Roboto", var(--font-sans);
+  font-size: min(1.667vw, 24px);
+  font-weight: 200;
+  line-height: min(1.944vw, 27.99px);
+  letter-spacing: 0.1em;
+}
+
+.about-page .social-row {
+  width: auto;
+  height: min(2.22vw, 31.97px);
+  margin: min(1.82vw, 26.21px) 0 0;
+  gap: min(2.8vw, 40.32px);
+}
+
+.about-page .social-row li {
+  flex: 0 0 min(2.22vw, 31.97px);
+}
+
+.about-page .social-row .social-icon-link img {
+  max-height: none;
+}
+
+/* Portrait: the PNG has empty space around the person, so the box is large */
+.about-page .portrait-stage {
+  position: absolute;
+  top: max(-2.29vw, -32.98px);
+  left: min(41.74vw, 601.06px);
+  width: min(70.42vw, 1014.05px);
+  display: block;
+}
+
+.about-page .portrait-stage img {
+  width: 100%;
+  max-width: none;
+}
+
+/* Affiliations heading overlaps the bottom of the portrait */
+.about-page .affiliations-section {
+  position: relative;
+  z-index: 2;
+  padding-top: 0;
+}
+
+.about-page .affiliations-section .rule-heading-italic {
+  max-width: 1440px;
+  margin-inline: auto;
+  margin-top: max(-3.3vw, -47px);
+  font-size: clamp(2.2rem, 8.9vw, 8rem);
+  letter-spacing: 0;
+}
+
+/* Tablets and phones: text first, portrait underneath */
+@media (max-width: 900px) {
+  .about-page .about-split {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .about-page .about-split::before {
+    top: auto;
+    bottom: -18vw;
+    left: 8vw;
+    width: 84vw;
+  }
+
+  .about-page .about-copy {
+    width: 100%;
+    padding: 1.5rem 1.5rem 0;
+  }
+
+  .about-page .about-copy .page-title {
+    margin-bottom: 1rem;
+    font-size: clamp(2.5rem, 11vw, 5rem);
+  }
+
+  .about-page .about-copy p {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    letter-spacing: 0.04em;
+  }
+
+  .about-page .social-row {
+    height: 32px;
+    margin-top: 1.5rem;
+    gap: 2rem;
+  }
+
+  .about-page .social-row li {
+    flex-basis: 32px;
+  }
+
+  /* Negative margins trim the PNG's empty top and bottom */
+  .about-page .portrait-stage {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: min(140vw, 850px);
+    align-self: center;
+    flex-shrink: 0;
+    margin: max(-12vw, -73px) 0 max(-7vw, -42px);
+  }
+}
+
+/* ==========================================================================
+   16. ABOUT PAGE AFFILIATIONS - exact desktop layout
+   Copied from about me 2.png and about me 3.png (1440px frame, min(1vw, 14.4px) = 14.4px).
+   Desktop only: at 900px and below the original stacked layout is used.
+   Each .affiliation-block is its own container, so its children use cqw.
+   ========================================================================== */
+@media (min-width: 901px) {
+  /* Heading: rules meet the text, then 68px down to the first block */
+  .about-page .affiliations-section .rule-heading-italic {
+    gap: min(0.5vw, 7px);
+    margin-bottom: min(4.76vw, 68.5px);
+  }
+
+  .about-page .affiliation-block {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding: 0;
+  }
+
+  /* Gap between the two blocks (188px in the design) */
+  .about-page .affiliation-block + .affiliation-block {
+    margin-top: min(13.06vw, 188px);
+    padding-bottom: min(5vw, 72px);
+  }
+
+  /* Description text: Roboto Light, 19px on 23px lines, blank line between paragraphs */
+  .about-page .affiliation-desc {
+    flex: none;
+    width: min(29.3vw, 421.92px);
+    margin-left: min(5.07vw, 73.01px);
+  }
+
+  .about-page .affiliation-desc p {
+    margin: 0 0 min(1.6vw, 23.04px);
+    font-family: "Roboto", var(--font-sans);
+    font-size: min(1.32vw, 19.01px);
+    font-weight: 300;
+    line-height: min(1.6vw, 23.04px);
+    letter-spacing: 0;
+    color: var(--color-text);
+  }
+
+  .about-page .affiliation-desc p:last-child {
+    margin-bottom: 0;
+  }
+
+  .about-page .affiliation-desc strong {
+    font-weight: 700;
+  }
+
+  /* Emblem + organisation name */
+  .about-page .affiliation-emblem {
+    flex: none;
+    width: min(27.3vw, 393.12px);
+    gap: 0;
+  }
+
+  /* JPCS coin: the PNG has transparent padding, so the 600px image is drawn at
+     707px (min(49.1vw, 707.04px)), centred in the frame, and pulled up/sideways so the visible
+     coin lands exactly where it is in the mockup (x 502-925, y 265-700). */
+  .about-page .affiliation-block:first-of-type .affiliation-emblem {
+    width: min(49.1vw, 707.04px);
+    margin: max(-8.75vw, -126px) max(-10vw, -144px) 0 max(-8.82vw, -127.01px);
+  }
+
+  .about-page .affiliation-block:first-of-type .affiliation-org-name {
+    margin-top: max(-7.85vw, -113.04px);
+    transform: translateX(min(1.63vw, 23.47px));
+  }
+
+  .about-page .affiliation-emblem img {
+    width: 100%;
+    max-width: none;
+    height: auto;
+  }
+
+  .about-page .affiliation-org-name {
+    flex: none;
+    width: min(46vw, 662.4px);
+    margin-top: min(2.3vw, 33.12px);
+    transform: translateX(min(2.2vw, 31.68px));
+    font-size: min(2.5vw, 36px);
+    line-height: min(4.17vw, 60.05px);
+    letter-spacing: 0;
+  }
+
+  /* Positions: right aligned, Roboto, 28px on 35px lines */
+  .about-page .affiliation-positions {
+    flex: 1;
+    min-width: 0;
+    margin-right: min(2vw, 28.8px);
+    text-align: right;
+  }
+
+  .about-page .positions-label {
+    margin-bottom: min(2.43vw, 34.99px);
+    font-family: "Roboto", var(--font-sans);
+    font-size: min(1.94vw, 27.94px);
+    font-weight: 300;
+    line-height: min(2.43vw, 34.99px);
+    letter-spacing: 0;
+  }
+
+  .about-page .positions-list {
+    gap: min(2.43vw, 34.99px);
+  }
+
+  .about-page .position-role,
+  .about-page .position-years {
+    margin-left: auto;
+    font-family: "Roboto", var(--font-sans);
+    font-size: min(1.94vw, 27.94px);
+    line-height: min(2.43vw, 34.99px);
+    letter-spacing: 0;
+    color: var(--color-text);
+  }
+
+  .about-page .position-role {
+    font-weight: 700;
+  }
+
+  .about-page .position-years {
+    font-weight: 300;
+  }
+
+  /* ---- Block 2: The NNHS Pencil (about me 3.png) ---- */
+  .about-page .affiliation-block + .affiliation-block .affiliation-desc {
+    width: min(28.9vw, 416.16px);
+    margin-left: min(2.7vw, 38.88px);
+    margin-top: min(1.67vw, 24.05px);
+  }
+
+  .about-page .affiliation-block + .affiliation-block .affiliation-emblem {
+    width: min(27.3vw, 393.12px);
+    margin-left: min(4.86vw, 69.98px);
+  }
+
+  .about-page .affiliation-block + .affiliation-block .affiliation-org-name {
+    width: min(52vw, 748.8px);
+    margin-top: min(4.8vw, 69.12px);
+    transform: none;
+    white-space: nowrap;
+  }
+
+  .about-page .affiliation-block + .affiliation-block .affiliation-positions {
+    margin-top: min(4.13vw, 59.47px);
+    margin-right: min(6.94vw, 99.94px);
+  }
+
+  /* "English Radio / Broadcaster" breaks onto two lines */
+  .about-page .affiliation-block + .affiliation-block .position-role {
+    max-width: 10em;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   17. ABOUT PAGE PROFILE DETAILS, SKILLS & ASIDE (Requirement A8)
+   -------------------------------------------------------------------------- */
+.about-page .about-details-section {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: var(--space-lg) var(--space-md) var(--space-xl);
+}
+
+.about-page .about-details-section .rule-heading-italic {
+  margin-bottom: var(--space-lg);
+}
+
+.about-details-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.profile-dl {
+  display: grid;
+  grid-template-columns: minmax(120px, 170px) minmax(0, 1fr);
+  gap: 0.65rem var(--space-md);
+  margin: 0;
+}
+
+.profile-dl dt {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.profile-dl dd {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.skills-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+@media (max-width: 600px) {
+  .profile-dl {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .profile-dl dd + dt {
+    margin-top: 0.5rem;
+  }
+}
+
+/* ==========================================================================
+   18. SMOOTH TRANSITIONS (pure CSS - no JavaScript)
+   Landing hero pop, :target highlight, and emblem hover zoom.
+   All animation is skipped under
+   prefers-reduced-motion (sections 1 & 14).
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  /* Page entrance: fade + rise on load, header drops in */
+  main {
+    animation: page-in var(--duration-slow) var(--ease-out) both;
+  }
+
+  .site-header {
+    animation: header-in var(--duration) var(--ease-out) both;
+  }
+
+  @keyframes header-in {
+    from {
+      translate: 0 -100%;
+    }
+
+    to {
+      translate: 0 0;
+    }
+  }
+
+  /* Landing hero pops out: overshoot scale + de-blur, staggered per child */
+  .hero-stage > * {
+    animation: hero-pop var(--duration-slow) cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  }
+
+  @keyframes hero-pop {
+    0% {
+      opacity: 0;
+      scale: 0.92;
+      translate: 0 0.75rem;
+      filter: blur(6px);
+    }
+
+    60% {
+      opacity: 1;
+      scale: 1.02;
+    }
+
+    100% {
+      opacity: 1;
+      scale: 1;
+      translate: 0 0;
+      filter: blur(0);
+    }
+  }
+
+  .hero-stage > *:nth-child(2) {
+    animation-delay: 0.12s;
+  }
+
+  .hero-stage > *:nth-child(3) {
+    animation-delay: 0.24s;
+  }
+
+  .hero-stage > *:nth-child(4) {
+    animation-delay: 0.36s;
+  }
+
+  .hero-stage > *:nth-child(5) {
+    animation-delay: 0.48s;
+  }
+
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      translate: 0 0.75rem;
+    }
+
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  /* Anchor highlight: fade an outline in/out on the jumped-to target */
+  :target {
+    animation: target-highlight 1.4s ease-out;
+  }
+
+  @keyframes target-highlight {
+    from {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 0.25rem;
+    }
+
+    to {
+      outline: 2px solid transparent;
+      outline-offset: 0.25rem;
+    }
+  }
+}
+
+/* Affiliation emblem zoom on hover, footer link easing */
+.affiliation-emblem img {
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.affiliation-block:hover .affiliation-emblem img {
+  transform: scale(1.03);
+}
+
+.footer-links a {
+  transition: color var(--duration-fast) ease;
+}
+
+/* ==========================================================================
+   19. PURE-CSS THEME TOGGLE (checkbox hack - no JavaScript)
+   Replaces the old js/theme.js behaviour: checked = light mode.
+   `html:has(...)` above re-applies the light tokens, and the pill text
+   swaps Light/Dark here. Trade-off vs JS: the choice does not persist
+   across page loads (that needs localStorage, i.e. JavaScript).
+   ========================================================================== */
+/* Visually hidden but still focusable/clickable via its label */
+.theme-toggle-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.theme-toggle {
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Keyboard focus ring lands on the visible pill */
+.theme-toggle-input:focus-visible + .theme-toggle {
+  outline: 3px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+/* Pill text: "Light" in dark mode, "Dark" in light mode (as the old
+   script did) */
+.theme-toggle-text-dark {
+  display: none;
+}
+
+html:has(.theme-toggle-input:checked) .theme-toggle-text-light {
+  display: none;
+}
+
+html:has(.theme-toggle-input:checked) .theme-toggle-text-dark {
+  display: inline;
+}
+
+/* ==========================================================================
+   20. NAVBAR GLIDE PILL (pure CSS - no JavaScript)
+   Each header nav link carries a .nav-glide span. On the current page the
+   active link's pill pops in; hovering a non-active link previews a
+   faint pill.
+   ========================================================================== */
+.nav-glide {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-pill-bg);
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity var(--duration) ease, transform var(--duration) var(--ease-out), background-color var(--duration) ease;
+}
+
+nav a.active .nav-glide {
+  opacity: 1;
+  transform: scale(1);
+}
+
+nav a:not(.active):hover .nav-glide {
+  opacity: 0.25;
+  transform: scale(1);
+  background-color: var(--color-surface-elevated);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  nav a.active .nav-glide {
+    animation: nav-pill-in 0.45s var(--ease-out) both;
+  }
+
+  @keyframes nav-pill-in {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+/* ==========================================================================
+   21. EXPANDED GAME EMBED (pure CSS - no JavaScript)
+   Checkbox hack like section 19: the "Maximize Game" label checks
+   .game-max-input and the embed wrapper grows into a wide panel. It is
+   NOT fullscreen - fixed insets leave the portfolio visible (dimmed by
+   the panel's spread box-shadow) around it, and the panel itself is
+   styled like the other containers: surface card, red top accent
+   (same as .aside-panel). The x label at the top-right unchecks the
+   box to close it.
+   ========================================================================== */
+/* Visually hidden but still focusable/clickable via its labels */
+.game-max-input,
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.game-embed-wrap {
+  position: relative;
+}
+
+/* Close (x) button: only shown while expanded */
+.game-close-btn {
+  display: none;
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 2;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background-color: var(--color-surface-elevated);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: border-color var(--duration) ease, color var(--duration) ease, transform var(--duration-fast) var(--ease-out);
+}
+
+.game-close-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  transform: scale(1.08);
+}
+
+.game-close-icon {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Keyboard focus ring lands on the visible buttons */
+.card:has(.game-max-input:focus-visible) .game-max-btn,
+.card:has(.game-max-input:focus-visible) .game-close-btn {
+  outline: 3px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+/* Button text swaps Maximize/Minimize (close x also unchecks) */
+.game-max-text-close {
+  display: none;
+}
+
+html:has(.game-max-input:checked) .game-max-text-open {
+  display: none;
+}
+
+html:has(.game-max-input:checked) .game-max-text-close {
+  display: inline;
+}
+
+/* Expanded panel: wide, inset from the viewport edges so the portfolio
+   stays visible behind/around it - not fullscreen. Card styling with
+   the red top accent used by .aside-panel. */
+html:has(.game-max-input:checked) .game-embed-wrap {
+  position: fixed;
+  inset: 4dvh 3vw;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-primary);
+  border-radius: var(--radius);
+  /* Spread shadow doubles as the dimmed backdrop (no overlay element) */
+  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.55), 0 0.75rem 2rem rgb(0 0 0 / 0.35);
+}
+
+html:has(.game-max-input:checked) .game-close-btn {
+  display: flex;
+}
+
+/* Game fills the panel instead of keeping its 16/10 inline size */
+html:has(.game-max-input:checked) .game-embed-wrap figure {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0;
+}
+
+html:has(.game-max-input:checked) .embed-frame {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  aspect-ratio: auto;
+}
+
+/* Dimmed backdrop comes from the panel's spread box-shadow (section
+   21 above), background scroll is locked, and entrance animations on
+   the panel's ancestors are removed so they cannot trap the fixed
+   panel inside a transformed ancestor. Scoped to ancestors only, so
+   other sections/cards do not snap when toggling. No entrance
+   animation on the panel itself: fading/scaling an ancestor of the
+   cross-origin game iframe ghosts and flickers (B04). */
+html:has(.game-max-input:checked) {
+  overflow: hidden;
+}
+
+html:has(.game-max-input:checked) main:has(.game-max-input),
+html:has(.game-max-input:checked) .page-section:has(.game-max-input),
+html:has(.game-max-input:checked) .card:has(.game-max-input) {
+  animation: none;
+}
+
+/* Hover lift on the card ancestor would drag the fixed panel with it */
+html:has(.game-max-input:checked) .card:has(.game-max-input):hover {
+  transform: none;
+}
+
+/* ==========================================================================
+   22. RESPONSIVE TABLE STACKING (feedback #3)
+   At phone widths the LLM table's 32rem min-width forced horizontal
+   scrolling inside .table-scroll and clipped the Risk column. Rows
+   stack into blocks instead: Dimension becomes the row heading and
+   each cell gets a Benefit/Risk label (the visually hidden thead
+   keeps the column names available to screen readers). Desktop and
+   tablet keep the normal table layout.
+   ========================================================================== */
+@media (max-width: 600px) {
+  .table-scroll {
+    overflow-x: visible;
+  }
+
+  .table-scroll table {
+    min-width: 0;
+  }
+
+  .table-scroll thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .table-scroll tbody tr {
+    display: block;
+    padding: 0.25rem 0;
+  }
+
+  .table-scroll tbody th,
+  .table-scroll tbody td {
+    display: block;
+    border-bottom: none;
+  }
+
+  .table-scroll tbody th[scope="row"] {
+    padding-bottom: 0.25rem;
+    font-size: 1rem;
+  }
+
+  .table-scroll tbody td {
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+  }
+
+  /* Per-cell column labels replacing the hidden header row */
+  .table-scroll tbody td:nth-child(2)::before,
+  .table-scroll tbody td:nth-child(3)::before {
+    display: block;
+    margin-bottom: 0.15rem;
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .table-scroll tbody td:nth-child(2)::before {
+    content: "Benefit";
+  }
+
+  .table-scroll tbody td:nth-child(3)::before {
+    content: "Risk";
+  }
+
+  /* Space between stacked rows (cell borders removed above) */
+  .table-scroll tbody tr + tr {
+    border-top: 1px solid var(--color-border);
+    margin-top: 0.5rem;
+    padding-top: 0.75rem;
+  }
+}
+
+/* ==========================================================================
+   23. CONTACT SOCIAL LINKS (logo + name, no list)
+   Contact-page "Elsewhere" panel: each profile is its logo followed by
+   the platform name. Logos use the same invert treatment as
+   .social-icon-link so they stay visible in both themes; alt="" keeps
+   the link text as the accessible name.
+   ========================================================================== */
+.contact-social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin: 0;
+}
+
+.contact-social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--color-text);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--duration-fast) ease;
+}
+
+.contact-social-links a:hover {
+  color: var(--color-primary);
+}
+
+.contact-social-links img {
+  width: 2.75rem;
+  height: 2.75rem;
+  object-fit: contain;
+}
+
+html[data-theme="light"] .contact-social-links img,
+html:has(.theme-toggle-input:checked) .contact-social-links img {
+  filter: invert(1);
+}
